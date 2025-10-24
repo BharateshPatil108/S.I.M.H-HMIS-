@@ -1,0 +1,18 @@
+rootProject.name = 'HMIS'
+
+// Define the path to native_modules.gradle
+def nativeModulesPath = file("../node_modules/@react-native-community/cli-platform-android/native_modules.gradle")
+
+// Check if the native_modules.gradle file exists before applying it
+if (nativeModulesPath.exists()) {
+    apply from: nativeModulesPath
+    applyNativeModulesSettingsGradle(settings)
+} else {
+    println("Warning: native_modules.gradle not found! Ensure that @react-native-community/cli-platform-android is installed correctly.")
+}
+
+// Include the app module
+include ':app'
+
+// Include the React Native Gradle plugin
+includeBuild('../node_modules/@react-native/gradle-plugin')
